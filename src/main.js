@@ -1,12 +1,13 @@
 import galleryItems from "./js/gallery-items";
 import createItems from "./js/create-items";
 import * as basicLightbox from 'basiclightbox';
+import "basicLightbox/dist/basicLightbox.min.css";
 
 
 const container = document.querySelector(".js-gallery");
 const jsBackdrop = document.querySelector(".js-lightbox");
 const overlay = document.querySelector(".lightbox__overlay");
-const modalImg = document.querySelector(".lightbox__image");
+// const modalImg = document.querySelector(".lightbox__image");
 const closeBtn = document.querySelector(['button[data-action="close-lightbox"']);
 
 
@@ -14,6 +15,12 @@ const closeBtn = document.querySelector(['button[data-action="close-lightbox"'])
 const items = createItems(galleryItems);
 
   container.append(...items);
+
+  //  create instance with lightbox
+const instance = basicLightbox.create(`
+<img src="" alt="">
+`, {
+})
 
 container.addEventListener("click", onClick);
 closeBtn.addEventListener("click", onCloseBtnClick);
@@ -29,10 +36,14 @@ function onClick(ev) {
   if (ev.target.nodeName !== "IMG") {// its not a img
     return;
   }
+  const modalImg = instance.element().querySelector("img")
+  
     modalImg.src = ev.target.dataset.source
     modalImg.alt = ev.target.alt
-    jsBackdrop.classList.add('is-open')
-document.addEventListener("keydown", onEsc);
+
+    instance.show()
+//     jsBackdrop.classList.add('is-open')
+// document.addEventListener("keydown", onEsc);
 }
 
 function onCloseModal() {
