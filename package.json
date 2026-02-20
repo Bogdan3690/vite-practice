@@ -10,5 +10,8 @@
   },
   "devDependencies": {
     "vite": "^7.3.1"
+  },
+  "dependencies": {
+    "basiclightbox": "^5.0.4"
   }
 }
